@@ -1,7 +1,24 @@
-name: First Workflow
+# name: First Workflow
+
+# on:
+#   push:
+
+# jobs:
+
+#   build:
+
+#     runs-on: ubuntu-latest
+
+#     steps:
+
+#       - name: Hello
+
+#         run: echo "Hello GitHub Actions"
+
+name: Multi Job Demo
 
 on:
-  push:
+  workflow_dispatch:
 
 jobs:
 
@@ -10,7 +27,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - run: echo "Build"
 
-      - name: Hello
+  test:
 
-        run: echo "Hello GitHub Actions"
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo "Test"
